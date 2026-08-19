@@ -1,0 +1,52 @@
+@model ContactFormVm
+@{
+    ViewData["Title"] = "تواصل معنا";
+}
+
+<section class="page-hero" style="background-image:url('/images/intro/frame2.jpg')">
+    <div class="container">
+        <p class="eyebrow">نحن قريبين</p>
+        <h1>احجز استشارة أو اسأل على خيمة</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container split">
+        <div class="glass-card">
+            @if (TempData["ContactOk"] is string ok)
+            {
+                <div class="alert-gold">@ok</div>
+            }
+            <form asp-action="Contact" method="post" class="stack">
+                @Html.AntiForgeryToken()
+                <label>الاسم
+                    <input asp-for="Name" />
+                    <span asp-validation-for="Name"></span>
+                </label>
+                <label>الهاتف
+                    <input asp-for="Phone" />
+                    <span asp-validation-for="Phone"></span>
+                </label>
+                <label>البريد
+                    <input asp-for="Email" />
+                </label>
+                <label>الرسالة
+                    <textarea asp-for="Message" rows="5"></textarea>
+                    <span asp-validation-for="Message"></span>
+                </label>
+                <button class="btn-gold" type="submit">إرسال</button>
+            </form>
+        </div>
+        <aside class="glass-card contact-aside">
+            <h2>الاستوديو</h2>
+            <p>مدينة نصر، القاهرة</p>
+            <p>يومياً من 10 صباحاً حتى 10 مساءً</p>
+            <p><a href="tel:+201000000000">0100 000 0000</a></p>
+            <p>واتساب للحجوزات العاجلة متاح 24 ساعة قبل المناسبة بـ 48 ساعة.</p>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

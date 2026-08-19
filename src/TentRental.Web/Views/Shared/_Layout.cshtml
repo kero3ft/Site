@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? "خيام الملك") | استوديو تأجير الخيام</title>
+    <meta name="description" content="خيام الملك — تأجير خيام ملكية للأفراح والمناسبات والجلامبينج والمجالس البدوية." />
+    <link rel="icon" type="image/png" href="~/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(ViewBag.BodyClass as string)">
+    <div class="page-glow"></div>
+    <header class="site-nav">
+        <div class="container nav-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <img src="~/images/logo.png" alt="خيام الملك" />
+                <span>
+                    <strong>خيام الملك</strong>
+                    <small>Malik Tents</small>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="القائمة" data-nav-toggle>
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" data-nav>
+                <a asp-controller="Home" asp-action="Index">الرئيسية</a>
+                <a asp-controller="Catalog" asp-action="Index">الخيام</a>
+                <a asp-controller="Home" asp-action="About">من نحن</a>
+                <a asp-controller="Home" asp-action="Contact">تواصل</a>
+                <a class="btn-gold" asp-controller="Booking" asp-action="Create">احجز الآن</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="brand footer-brand">
+                    <img src="~/images/logo.png" alt="" />
+                    <span>
+                        <strong>خيام الملك</strong>
+                        <small>عالم من الفخامة في قلب المناسبة</small>
+                    </span>
+                </div>
+                <p>نصمّم ونركّب خيام الأفراح، المجالس البدوية، الجلامبينج، ولاونج كبار الشخصيات في كل أنحاء الجمهورية.</p>
+            </div>
+            <div>
+                <h4>روابط</h4>
+                <a asp-controller="Catalog" asp-action="Index">كتالوج الخيام</a>
+                <a asp-controller="Booking" asp-action="Create">طلب حجز</a>
+                <a asp-controller="Home" asp-action="About">قصتنا</a>
+            </div>
+            <div>
+                <h4>تواصل</h4>
+                <p>القاهرة · الجيزة · الساحل الشمالي</p>
+                <p><a href="tel:+201000000000">0100 000 0000</a></p>
+                <p><a href="mailto:hello@maliktents.com">hello@maliktents.com</a></p>
+            </div>
+        </div>
+        <div class="container copy">© @DateTime.Now.Year خيام الملك — جميع الحقوق محفوظة</div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

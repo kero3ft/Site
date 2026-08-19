@@ -1,0 +1,75 @@
+@model Tent
+@{
+    ViewData["Title"] = Model.NameAr;
+    var related = ViewBag.Related as IReadOnlyList<Tent> ?? Array.Empty<Tent>();
+    var features = (Model.Features ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+<section class="section details-wrap">
+    <div class="container details-grid">
+        <div class="viewer-panel">
+            <canvas id="tent-canvas" data-style="@Model.ModelStyle" data-color="@Model.ModelColorHex"></canvas>
+            <p class="hero-hint">اسحب لتدور الخيمة ثلاثياً</p>
+        </div>
+        <div>
+            <p class="eyebrow">@Model.Category?.NameAr</p>
+            <h1>@Model.NameAr</h1>
+            <p class="lead">@Model.DescriptionAr</p>
+            <div class="spec-row">
+                <div><small>السعة</small><strong>@Model.Capacity ضيف</strong></div>
+                <div><small>المساحة</small><strong>@Model.Size</strong></div>
+                <div><small>سعر اليوم</small><strong>@Model.DailyRate.ToString("N0") ج.م</strong></div>
+            </div>
+            <ul class="gold-list">
+                @foreach (var f in features)
+                {
+                    <li>@f</li>
+                }
+            </ul>
+            <img class="detail-photo" src="@Model.ImageUrl" alt="@Model.NameAr" />
+            <a class="btn-gold" asp-controller="Booking" asp-action="Create" asp-route-tentId="@Model.Id">احجز @Model.NameAr</a>
+        </div>
+    </div>
+</section>
+
+@if (related.Count > 0)
+{
+    <section class="section alt">
+        <div class="container">
+            <h2>خيام قريبة في الروح</h2>
+            <div class="tent-grid">
+                @foreach (var tent in related)
+                {
+                    <article class="tent-card">
+                        <a asp-action="Details" asp-route-id="@tent.Id" class="tent-media">
+                            <img src="@tent.ImageUrl" alt="@tent.NameAr" />
+                        </a>
+                        <div class="tent-body">
+                            <h3>@tent.NameAr</h3>
+                            <a class="btn-gold slim" asp-action="Details" asp-route-id="@tent.Id">التفاصيل</a>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+      }
+    }
+    </script>
+    <script type="module">
+      import { mountTentViewer } from '/js/tent-viewer.js';
+      const canvas = document.getElementById('tent-canvas');
+      mountTentViewer(canvas, {
+        style: canvas.dataset.style,
+        color: canvas.dataset.color
+      });
+    </script>
+}

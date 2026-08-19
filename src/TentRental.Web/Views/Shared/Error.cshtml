@@ -1,0 +1,16 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "حدث خطأ";
+}
+
+<section class="section">
+    <div class="container glass-card confirm-box">
+        <h1>حصل خطأ غير متوقع</h1>
+        <p>جرّب ترجع للرئيسية أو تعيد تحميل الصفحة.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p>رقم الطلب: <code>@Model.RequestId</code></p>
+        }
+        <a class="btn-gold" asp-controller="Home" asp-action="Index">العودة للرئيسية</a>
+    </div>
+</section>

@@ -1,0 +1,107 @@
+@model BookingFormVm
+@{
+    ViewData["Title"] = "احجز خيمة";
+}
+
+<section class="page-hero" style="background-image:url('/images/tents/tent-royal.jpg')">
+    <div class="container">
+        <p class="eyebrow">الحجز</p>
+        <h1>ثبّت معاد المناسبة</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container split">
+        <form asp-action="Create" method="post" class="glass-card stack" id="booking-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert-gold"></div>
+            <label>الخيمة
+                <select asp-for="TentId" id="tent-select">
+                    @foreach (var tent in Model.AvailableTents)
+                    {
+                        <option value="@tent.Id" data-rate="@tent.DailyRate.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                            @tent.NameAr — @tent.DailyRate.ToString("N0") ج.م
+                        </option>
+                    }
+                </select>
+            </label>
+            <div class="two">
+                <label>الاسم الكامل
+                    <input asp-for="FullName" />
+                    <span asp-validation-for="FullName"></span>
+                </label>
+                <label>الهاتف
+                    <input asp-for="Phone" />
+                    <span asp-validation-for="Phone"></span>
+                </label>
+            </div>
+            <div class="two">
+                <label>البريد
+                    <input asp-for="Email" />
+                </label>
+                <label>المدينة
+                    <input asp-for="City" />
+                </label>
+            </div>
+            <div class="two">
+                <label>من يوم
+                    <input asp-for="StartDate" id="start-date" />
+                    <span asp-validation-for="StartDate"></span>
+                </label>
+                <label>إلى يوم
+                    <input asp-for="EndDate" id="end-date" />
+                    <span asp-validation-for="EndDate"></span>
+                </label>
+            </div>
+            <label>مكان المناسبة
+                <input asp-for="EventLocation" placeholder="مثال: فيلا الشيخ زايد" />
+                <span asp-validation-for="EventLocation"></span>
+            </label>
+            <div class="two">
+                <label>نوع المناسبة
+                    <select asp-for="EventType">
+                        <option>فرح</option>
+                        <option>خطوبة</option>
+                        <option>مؤتمر</option>
+                        <option>مجلس</option>
+                        <option>جلامبينج</option>
+                        <option>مناسبة خاصة</option>
+                    </select>
+                </label>
+                <label>عدد الضيوف
+                    <input asp-for="GuestsCount" />
+                </label>
+            </div>
+            <label>ملاحظات
+                <textarea asp-for="Notes" rows="4" placeholder="إضاءة إضافية، منصة، فرش مجالس..."></textarea>
+            </label>
+            <p class="total">الإجمالي التقديري: <strong id="total-box">—</strong></p>
+            <button class="btn-gold" type="submit">تأكيد طلب الحجز</button>
+        </form>
+        <aside class="glass-card">
+            <h2>إزاي بيتأكد الحجز؟</h2>
+            <p>الطلب بيتسجل في SQL Server بحالة <strong>Pending</strong>. فريق العمليات يتواصل خلال ساعات، وبعد المعاينة يتحول إلى Confirmed.</p>
+            <p>لو الخيمة محجوزة في نفس الأيام، النظام هيرفض التداخل تلقائياً.</p>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+      function calc() {
+        const select = document.getElementById('tent-select');
+        const start = document.getElementById('start-date').value;
+        const end = document.getElementById('end-date').value;
+        const rate = Number(select.selectedOptions[0]?.dataset.rate || 0);
+        if (!start || !end) return;
+        const days = Math.max(1, Math.round((new Date(end) - new Date(start)) / 86400000));
+        document.getElementById('total-box').textContent =
+          new Intl.NumberFormat('ar-EG').format(rate * days) + ' ج.م / ' + days + ' يوم';
+      }
+      document.getElementById('tent-select').addEventListener('change', calc);
+      document.getElementById('start-date').addEventListener('change', calc);
+      document.getElementById('end-date').addEventListener('change', calc);
+      calc();
+    </script>
+}
