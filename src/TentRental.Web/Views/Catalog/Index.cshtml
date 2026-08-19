@@ -1,0 +1,44 @@
+@model CatalogIndexVm
+@{
+    ViewData["Title"] = "كتالوج الخيام";
+}
+
+<section class="page-hero" style="background-image:url('/images/intro/poster.jpg')">
+    <div class="container">
+        <p class="eyebrow">المخزون</p>
+        <h1>كل خيمة لها حضور مختلف</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filters">
+            <a class="chip @(string.IsNullOrEmpty(Model.SelectedSlug) ? "active" : "")" asp-action="Index">الكل</a>
+            @foreach (var cat in Model.Categories)
+            {
+                <a class="chip @(Model.SelectedSlug == cat.Slug ? "active" : "")" asp-action="Index" asp-route-category="@cat.Slug">@cat.NameAr</a>
+            }
+        </div>
+        <div class="tent-grid">
+            @foreach (var tent in Model.Tents)
+            {
+                <article class="tent-card">
+                    <a asp-action="Details" asp-route-id="@tent.Id" class="tent-media">
+                        <img src="@tent.ImageUrl" alt="@tent.NameAr" />
+                        <span class="price">@tent.DailyRate.ToString("N0") ج.م / يوم</span>
+                    </a>
+                    <div class="tent-body">
+                        <p class="muted">@tent.Category?.NameAr</p>
+                        <h3>@tent.NameAr</h3>
+                        <p>@tent.DescriptionAr</p>
+                        <div class="meta">
+                            <span>👥 @tent.Capacity ضيف</span>
+                            <span>📐 @tent.Size</span>
+                        </div>
+                        <a class="btn-gold slim" asp-controller="Booking" asp-action="Create" asp-route-tentId="@tent.Id">احجز الآن</a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "من نحن";
+}
+
+<section class="page-hero" style="background-image:url('/images/intro/frame3.jpg')">
+    <div class="container">
+        <p class="eyebrow">قصتنا</p>
+        <h1>خمسة عشر عاماً نبني سقفاً فوق الفرح</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container about-grid">
+        <div>
+            <h2>خيام الملك</h2>
+            <p>بدأنا بورشة خيام في القاهرة، واليوم نقدّم استوديو تأجير متكامل: تصميم ثلاثي الأبعاد، مخزون فاخر، وقاعدة بيانات SQL Server بتتبع كل حجز وكل خيمة.</p>
+            <p>نخدم الأفراح، المؤتمرات، المجالس البدوية، والجلامبينج على الساحل وفي الصحراء. كل خيمة تترك الورشة بعد فحص إضاءة، قماش، وهيكل.</p>
+            <ul class="gold-list">
+                <li>تركيب في القاهرة والجيزة والدلتا والساحل</li>
+                <li>فريق إضاءة وصوت وفرش مجالس</li>
+                <li>حجوزات مؤكدة عبر النظام — بدون تعارض مواعيد</li>
+            </ul>
+        </div>
+        <div class="about-viewer">
+            <canvas id="about-canvas"></canvas>
+            <p class="hero-hint">خيمة المجلس — حرّكها</p>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+      }
+    }
+    </script>
+    <script type="module">
+      import { mountTentViewer } from '/js/tent-viewer.js';
+      mountTentViewer(document.getElementById('about-canvas'), { style: 'bedouin', color: '#8b1e1e' });
+    </script>
+}

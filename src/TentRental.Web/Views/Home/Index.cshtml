@@ -1,0 +1,126 @@
+﻿@model HomeIndexVm
+@{
+    ViewData["Title"] = "الرئيسية";
+    ViewBag.BodyClass = "home-page";
+}
+
+<div id="intro-overlay" class="intro-overlay">
+    <video id="intro-video" class="intro-video" playsinline muted>
+        <source src="~/videos/intro.mp4" type="video/mp4" />
+    </video>
+    <div class="intro-scrim"></div>
+    <div class="intro-copy">
+        <img src="~/images/logo.png" alt="" />
+        <p class="eyebrow">أهلاً بك في</p>
+        <h1>خيام الملك</h1>
+        <p>استوديو تأجير الخيام الفاخرة</p>
+        <button type="button" class="btn-ghost" data-skip-intro>تخطي المقدمة</button>
+    </div>
+    <div class="intro-progress"><span></span></div>
+</div>
+<script>
+    if (sessionStorage.getItem("malikIntroPlayed")) {
+        document.getElementById("intro-overlay")?.remove();
+    }
+</script>
+
+<section class="hero-3d">
+    <canvas id="desert-canvas" aria-hidden="true"></canvas>
+    <div class="hero-overlay">
+        <p class="eyebrow gold">تجربة ثلاثية الأبعاد</p>
+        <h1>خيام تُروى كحكاية ملكية</h1>
+        <p class="lead">اسحب المشهد، قرّب الخيمة، واحجز فرحك أو مجلسك من كتالوج يتحرك أمامك.</p>
+        <div class="hero-actions">
+            <a class="btn-gold" asp-controller="Catalog" asp-action="Index">تصفح الخيام</a>
+            <a class="btn-ghost" asp-controller="Booking" asp-action="Create">احجز موعد تركيب</a>
+        </div>
+        <div class="hero-hint">حرّك الماوس للدوران · عجلة التكبير</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">التصنيفات</p>
+            <h2>أربع عوالم من الخيام</h2>
+        </div>
+        <div class="cat-grid">
+            @foreach (var cat in Model.Categories)
+            {
+                <a class="cat-card" asp-controller="Catalog" asp-action="Index" asp-route-category="@cat.Slug">
+                    <span>@cat.NameAr</span>
+                    <small>@cat.DescriptionAr</small>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">الأكثر طلباً</p>
+            <h2>مختارات الملك</h2>
+        </div>
+        <div class="tent-grid">
+            @foreach (var tent in Model.FeaturedTents)
+            {
+                <article class="tent-card">
+                    <a asp-controller="Catalog" asp-action="Details" asp-route-id="@tent.Id" class="tent-media">
+                        <img src="@tent.ImageUrl" alt="@tent.NameAr" />
+                        <span class="price">@tent.DailyRate.ToString("N0") ج.م / يوم</span>
+                    </a>
+                    <div class="tent-body">
+                        <p class="muted">@tent.Category?.NameAr</p>
+                        <h3>@tent.NameAr</h3>
+                        <p>@tent.DescriptionAr</p>
+                        <div class="meta">
+                            <span>👥 @tent.Capacity ضيف</span>
+                            <span>📐 @tent.Size</span>
+                        </div>
+                        <a class="btn-gold slim" asp-controller="Booking" asp-action="Create" asp-route-tentId="@tent.Id">احجز هذه الخيمة</a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section steps">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">الحجز في 3 خطوات</p>
+            <h2>من المشهد إلى المناسبة</h2>
+        </div>
+        <div class="step-grid">
+            <div>
+                <span>01</span>
+                <h3>اختار الخيمة</h3>
+                <p>شاهد الموديل ثلاثي الأبعاد والصور الحقيقية، وقارن السعة والسعر.</p>
+            </div>
+            <div>
+                <span>02</span>
+                <h3>حدد اليوم والمكان</h3>
+                <p>نراجع التوفر على SQL Server ونثبت المعاد بعد تأكيد الفريق.</p>
+            </div>
+            <div>
+                <span>03</span>
+                <h3>نركّب ونسلّم</h3>
+                <p>فريق التركيب يوصل، يجهّز الإضاءة والفرش، ويسلّم لك مفتاح الفخامة.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+      }
+    }
+    </script>
+    <script type="module" src="~/js/scene-3d.js" asp-append-version="true"></script>
+    <script src="~/js/intro.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,19 @@
+@model Booking
+@{
+    ViewData["Title"] = "تم تسجيل الحجز";
+}
+
+<section class="section">
+    <div class="container confirm-box glass-card">
+        <p class="eyebrow">طلبك رقم @Model.Id</p>
+        <h1>استلمنا حجز @Model.Tent?.NameAr</h1>
+        <p class="lead">الحالة الحالية: <strong>@Model.Status</strong> — الإجمالي @Model.TotalAmount.ToString("N0") ج.م</p>
+        <ul class="gold-list">
+            <li>العميل: @Model.Customer?.FullName — @Model.Customer?.Phone</li>
+            <li>من @Model.StartDate.ToString("yyyy/MM/dd") إلى @Model.EndDate.ToString("yyyy/MM/dd")</li>
+            <li>المكان: @Model.EventLocation</li>
+            <li>المناسبة: @Model.EventType · @Model.GuestsCount ضيف</li>
+        </ul>
+        <a class="btn-gold" asp-controller="Home" asp-action="Index">العودة للرئيسية</a>
+    </div>
+</section>
