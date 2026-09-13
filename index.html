@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valilio | Your Partner in Digital Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        valilio: {
+                            blue: '#020617',
+                            accent: '#3b82f6',
+                            surface: '#0f172a',
+                            light: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Arabic', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body { font-family: 'Inter', 'Noto Sans Arabic', sans-serif; scroll-behavior: smooth; }
+        
+        /* Light Mode Defaults */
+        :root {
+            --bg-main: #f8fafc;
+            --text-main: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --card-bg: #ffffff;
+            --accent-glow: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Dark Mode Variables (Restored) */
+        .dark {
+            --bg-main: #020617;
+            --text-main: #f8fafc;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --card-bg: #0f172a;
+            --accent-glow: rgba(30, 64, 175, 0.3);
+        }
+
+        body { 
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .glass-dark {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .dark .glass-dark {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, var(--accent-glow), var(--bg-main));
+        }
+
+        .dark .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, #1e40af, var(--bg-main));
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #2563eb, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dark .text-gradient {
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .bento-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark .bento-card {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.15);
+        }
+
+        .dark .bento-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 20px 40px -20px rgba(59, 130, 246, 0.3);
+        }
+
+        .loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background: #020617;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Responsive Text Colors */
+        .section-title { @apply text-slate-900 dark:text-white; }
+        .section-desc { @apply text-slate-600 dark:text-white; }
+        .card-title { @apply text-slate-900 dark:text-white; }
+        .card-desc { @apply text-slate-600 dark:text-white; }
+        
+        .grid-bg {
+            background-image: linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        [dir="rtl"] .font-mono { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="loader" class="loader-wrapper">
+        <div class="absolute inset-0 bg-slate-950 flex items-center justify-center overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 left-0 w-full h-full grid-bg"></div>
+            </div>
+            
+            <!-- Central Animation Container -->
+            <div class="relative z-10 flex flex-col items-center">
+                <!-- Symbol Animation -->
+                <div class="relative mb-8">
+                    <div id="loader-symbol" class="text-blue-500 font-mono text-7xl font-black opacity-0">&lt;/&gt;</div>
+                    <div class="absolute -inset-4 bg-blue-500/20 blur-2xl rounded-full animate-pulse"></div>
+                </div>
+                
+                <!-- Text Reveal Animation -->
+                <div class="overflow-hidden mb-6">
+                    <div id="loader-text" class="text-white text-3xl font-black tracking-[0.3em] translate-y-full">VALILIO</div>
+                </div>
+                
+                <!-- Progress Line -->
+                <div class="w-64 h-[2px] bg-white/5 rounded-full overflow-hidden relative">
+                    <div id="loader-bar" class="absolute inset-y-0 left-0 bg-blue-500 w-0"></div>
+                </div>
+                
+                <!-- Tech Subtext -->
+                <div id="loader-subtext" class="mt-4 text-blue-400/50 text-[10px] font-bold tracking-[0.5em] uppercase opacity-0">Architecting Digital Futures</div>
+            </div>
+        </div>
+        <!-- Transition Panels -->
+        <div class="loader-panel absolute inset-0 bg-blue-600 translate-y-full z-20"></div>
+        <div class="loader-panel absolute inset-0 bg-white translate-y-full z-30"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed w-full z-50 px-4 sm:px-6 lg:px-8 top-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-dark rounded-full px-6 py-3 flex justify-between items-center border border-white/5 shadow-xl">
+                <div class="flex items-center space-x-2">
+                    <div class="flex items-center group cursor-pointer">
+                        <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Valilio</span>
+                        <span class="ml-1 text-valilio-accent font-mono text-lg transition-transform group-hover:rotate-12">&lt;/&gt;</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#home" data-i18n="nav.home" class="px-4 py-2 text-sm text-slate-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white transition-colors">Home</a>
+                    <a href="#services" data-i18n="nav.services" class="px-4 py-2 text-sm text-slate-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white transition-colors">Services</a>
+                    <a href="#portfolio" data-i18n="nav.portfolio" class="px-4 py-2 text-sm text-slate-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white transition-colors">Portfolio</a>
+                    <a href="#contact-form" data-i18n="nav.contact" class="ml-4 bg-valilio-accent text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20">Contact Us</a>
+                </div>
+                <div class="flex items-center space-x-2 ml-4">
+                    <button id="theme-toggle" class="p-2 text-slate-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white glass rounded-full transition-all">
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+                    <button id="lang-toggle" class="px-3 py-1 text-sm font-bold text-slate-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white glass rounded-full transition-all">
+                        AR
+                    </button>
+                </div>
+                <div class="md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6 text-slate-900 dark:text-white"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-48 pb-32 lg:pt-64 lg:pb-48 text-white overflow-hidden relative">
+        <div class="absolute inset-0 grid-bg opacity-20"></div>
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] animate-pulse"></div>
+            <div class="absolute top-1/2 -right-24 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px] animate-pulse"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <div id="hero-tag" class="inline-flex items-center space-x-2 bg-blue-500/5 dark:bg-white/5 border border-blue-500/10 dark:border-white/10 px-4 py-2 rounded-full mb-8 backdrop-blur-md">
+                    <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+                    <span data-i18n="hero.tag" class="text-xs font-bold tracking-wider uppercase text-blue-600 dark:text-blue-200">Innovation in Software</span>
+                </div>
+                <h1 id="hero-title" class="text-5xl md:text-8xl font-black mb-8 tracking-tight leading-[0.9] text-slate-900 dark:text-white">
+                    <span data-i18n="hero.title1">Your Partner in</span> <br>
+                    <span data-i18n="hero.title2" class="text-gradient">Digital Excellence</span>
+                </h1>
+                <p id="hero-subtitle" data-i18n="hero.subtitle" class="text-lg md:text-xl section-desc mb-12 max-w-2xl mx-auto font-medium leading-relaxed">
+                    Over 12 years of crafting high-performance software solutions that empower businesses to scale and lead in the digital era.
+                </p>
+                <div id="hero-btns" class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#contact-form" class="group relative px-8 py-4 bg-valilio-blue dark:bg-white text-white dark:text-valilio-blue rounded-2xl font-bold text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-2xl">
+                        <span data-i18n="hero.btnStart" class="relative z-10">Start Your Project</span>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 glass text-slate-900 dark:text-white rounded-2xl font-bold text-lg hover:bg-white/5 transition-all flex items-center">
+                        <span data-i18n="hero.btnPortfolio">View Portfolio</span> <i data-lucide="arrow-right" class="ml-2 w-5 h-5 rtl:rotate-180"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Systems Section -->
+    <section id="services" class="py-32 relative overflow-hidden dark:bg-slate-950">
+        <div class="absolute inset-0 grid-bg opacity-30 dark:opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-20 reveal">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 tracking-tight text-slate-900 dark:text-white">
+                    <span data-i18n="services.title1">Expertise in</span> <br>
+                    <span data-i18n="services.title2" class="text-blue-600 dark:text-blue-500">Industry Solutions</span>
+                </h2>
+                <p data-i18n="services.subtitle" class="section-desc max-w-2xl text-lg font-medium">We build more than just software; we create digital ecosystems tailored for the hospitality and service industries.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- POS Systems (Large Bento) -->
+                <div class="md:col-span-8 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="flex flex-col h-full justify-between">
+                        <div>
+                            <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8 border border-blue-500/20 group-hover:bg-blue-600 transition-colors">
+                                <i data-lucide="utensils" class="w-8 h-8 text-blue-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 data-i18n="services.pos.title" class="text-3xl font-bold mb-4 text-slate-900 dark:text-white">Advanced Restaurant POS</h3>
+                            <p data-i18n="services.pos.desc" class="card-desc text-slate-600 dark:text-white text-lg mb-8 max-w-md">Cloud-based infrastructure for high-volume dining. Real-time sync across devices, automated kitchen workflows, and deep analytics.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <span data-i18n="services.pos.tag1" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-sm border border-slate-200 dark:border-white/10 font-medium">Real-time Analytics</span>
+                            <span data-i18n="services.pos.tag2" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-sm border border-slate-200 dark:border-white/10 font-medium">Offline Mode</span>
+                            <span data-i18n="services.pos.tag3" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-sm border border-slate-200 dark:border-white/10 font-medium">Multi-branch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics (Small Bento) -->
+                <div class="md:col-span-4 bg-blue-600 p-10 rounded-[2.5rem] bento-card reveal flex flex-col justify-center items-center text-center shadow-blue-500/20 shadow-2xl">
+                    <div class="text-6xl font-black text-white mb-2">12+</div>
+                    <div data-i18n="services.stats.label" class="text-blue-100 font-bold tracking-widest uppercase text-sm">Years Excellence</div>
+                    <div data-i18n="services.stats.desc" class="mt-8 text-blue-50/80 text-sm leading-relaxed font-medium">Trusted by hundreds of establishments worldwide since 2014.</div>
+                </div>
+
+                <!-- Web Development (New Bento) -->
+                <div class="md:col-span-4 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 border border-blue-500/20 group-hover:bg-blue-600 transition-colors">
+                        <i data-lucide="globe" class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 data-i18n="services.web.title" class="text-2xl font-bold mb-3 text-slate-900 dark:text-white">Web Development</h3>
+                    <p data-i18n="services.web.desc" class="card-desc text-slate-600 dark:text-white font-medium">Custom, high-performance websites and web applications built with modern technologies.</p>
+                </div>
+
+                <!-- Mobile Apps (New Bento) -->
+                <div class="md:col-span-4 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 border border-purple-500/20 group-hover:bg-purple-600 transition-colors">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-purple-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 data-i18n="services.mobile.title" class="text-2xl font-bold mb-3 text-slate-900 dark:text-white">Mobile Apps</h3>
+                    <p data-i18n="services.mobile.desc" class="card-desc text-slate-600 dark:text-white font-medium">Native and cross-platform mobile solutions for iOS and Android devices.</p>
+                </div>
+
+                <!-- Cloud Solutions (New Bento) -->
+                <div class="md:col-span-4 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-6 border border-sky-500/20 group-hover:bg-sky-600 transition-colors">
+                        <i data-lucide="cloud" class="w-7 h-7 text-sky-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 data-i18n="services.cloud.title" class="text-2xl font-bold mb-3 text-slate-900 dark:text-white">Cloud Solutions</h3>
+                    <p data-i18n="services.cloud.desc" class="card-desc text-slate-600 dark:text-white font-medium">Scalable cloud infrastructure and hosting solutions for modern businesses.</p>
+                </div>
+
+                <!-- UI/UX Design (New Bento) -->
+                <div class="md:col-span-4 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="w-14 h-14 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-6 border border-rose-500/20 group-hover:bg-rose-600 transition-colors">
+                        <i data-lucide="palette" class="w-7 h-7 text-rose-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 data-i18n="services.design.title" class="text-2xl font-bold mb-3 text-slate-900 dark:text-white">UI/UX Design</h3>
+                    <p data-i18n="services.design.desc" class="card-desc text-slate-600 dark:text-white font-medium">User-centric designs that combine aesthetics with seamless functionality.</p>
+                </div>
+
+                <!-- AI Solutions (New Bento) -->
+                <div class="md:col-span-4 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/20 group-hover:bg-indigo-600 transition-colors">
+                        <i data-lucide="brain-circuit" class="w-7 h-7 text-indigo-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 data-i18n="services.ai.title" class="text-2xl font-bold mb-3 text-slate-900 dark:text-white">AI Solutions</h3>
+                    <p data-i18n="services.ai.desc" class="card-desc text-slate-600 dark:text-white font-medium">Leveraging machine learning to automate processes and gain data insights.</p>
+                </div>
+
+                <!-- Hotel PMS (Medium Bento) -->
+                <div class="md:col-span-4 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/20 group-hover:bg-indigo-600 transition-colors">
+                        <i data-lucide="hotel" class="w-7 h-7 text-indigo-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 data-i18n="services.hotel.title" class="text-2xl font-bold mb-3 text-slate-900 dark:text-white">Hotel Management</h3>
+                    <p data-i18n="services.hotel.desc" class="card-desc text-slate-600 dark:text-white font-medium">Seamless guest experiences from booking to checkout with integrated PMS solutions.</p>
+                </div>
+
+                <!-- Inventory (Medium Bento) -->
+                <div class="md:col-span-8 p-10 rounded-[2.5rem] bento-card reveal group">
+                    <div class="flex flex-col md:flex-row md:items-center gap-10">
+                        <div class="md:w-1/2">
+                            <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 border border-emerald-500/20 group-hover:bg-emerald-600 transition-colors">
+                                <i data-lucide="package" class="w-7 h-7 text-emerald-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 data-i18n="services.inventory.title" class="text-2xl font-bold mb-3 text-slate-900 dark:text-white">Smart Inventory</h3>
+                            <p data-i18n="services.inventory.desc" class="card-desc text-slate-600 dark:text-white font-medium">AI-driven stock predictions and automated procurement to eliminate waste.</p>
+                        </div>
+                        <div class="md:w-1/2 bg-slate-50 dark:bg-white/5 rounded-3xl p-6 border border-slate-200 dark:border-white/10">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400 font-medium">Efficiency</span>
+                                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">+35%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 dark:bg-white/10 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full w-[85%] rounded-full"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-sm pt-2">
+                                    <span class="text-slate-500 dark:text-slate-400 font-medium">Waste Reduction</span>
+                                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">24%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 dark:bg-white/10 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full w-[65%] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-32 bg-slate-50 dark:bg-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-20 text-center reveal">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 tracking-tight text-slate-900 dark:text-white">
+                    <span data-i18n="portfolio.title1">Selected</span> <br>
+                    <span data-i18n="portfolio.title2" class="text-blue-600 dark:text-blue-500">Masterpieces</span>
+                </h2>
+                <p data-i18n="portfolio.subtitle" class="section-desc max-w-2xl mx-auto text-lg font-medium">A glimpse into the digital transformations we've spearheaded for our global partners.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-[2.5rem] bento-card reveal">
+                    <div class="aspect-video bg-slate-200 dark:bg-blue-900/20 relative">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80" alt="Hotel management dashboard template" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 data-i18n="portfolio.hotel.title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Hotel Management System</h3>
+                                <p data-i18n="portfolio.hotel.tag" class="text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider text-sm">Hotel PMS</p>
+                            </div>
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-blue-600 transition-colors border border-slate-200 dark:border-white/10">
+                                <i data-lucide="external-link" class="w-5 h-5 text-slate-900 dark:text-white group-hover:text-white"></i>
+                            </div>
+                        </div>
+                        <p data-i18n="portfolio.hotel.desc" class="card-desc text-slate-600 dark:text-white font-medium">Reservations, front desk, housekeeping, billing, and reports in one unified system.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[2.5rem] bento-card reveal">
+                    <div class="aspect-video bg-slate-200 dark:bg-amber-900/20 relative">
+                        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1600&q=80" alt="Gold and jewelry management template" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 data-i18n="portfolio.gold.title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Gold Management System</h3>
+                                <p data-i18n="portfolio.gold.tag" class="text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider text-sm">Gold & Jewelry</p>
+                            </div>
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-amber-600 transition-colors border border-slate-200 dark:border-white/10">
+                                <i data-lucide="external-link" class="w-5 h-5 text-slate-900 dark:text-white group-hover:text-white"></i>
+                            </div>
+                        </div>
+                        <p data-i18n="portfolio.gold.desc" class="card-desc text-slate-600 dark:text-white font-medium">Inventory by weight, pricing, invoices, suppliers, and daily profitability with full audit trail.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[2.5rem] bento-card reveal">
+                    <div class="aspect-video bg-slate-200 dark:bg-emerald-900/20 relative">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80" alt="Restaurant management system template" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 data-i18n="portfolio.restaurant.title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Restaurant Management System</h3>
+                                <p data-i18n="portfolio.restaurant.tag" class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider text-sm">Restaurant POS</p>
+                            </div>
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-emerald-600 transition-colors border border-slate-200 dark:border-white/10">
+                                <i data-lucide="external-link" class="w-5 h-5 text-slate-900 dark:text-white group-hover:text-white"></i>
+                            </div>
+                        </div>
+                        <p data-i18n="portfolio.restaurant.desc" class="card-desc text-slate-600 dark:text-white font-medium">Orders, tables, kitchen tickets, delivery, and real-time analytics to boost performance.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[2.5rem] bento-card reveal">
+                    <div class="aspect-video bg-slate-200 dark:bg-rose-900/20 relative">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1600&q=80" alt="Cafe management system template" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 data-i18n="portfolio.cafe.title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Cafe Management System</h3>
+                                <p data-i18n="portfolio.cafe.tag" class="text-rose-600 dark:text-rose-400 font-bold uppercase tracking-wider text-sm">Cafe POS</p>
+                            </div>
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-rose-600 transition-colors border border-slate-200 dark:border-white/10">
+                                <i data-lucide="external-link" class="w-5 h-5 text-slate-900 dark:text-white group-hover:text-white"></i>
+                            </div>
+                        </div>
+                        <p data-i18n="portfolio.cafe.desc" class="card-desc text-slate-600 dark:text-white font-medium">Fast checkout, modifiers, loyalty, inventory, and staff tracking designed for cafes.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[2.5rem] bento-card reveal">
+                    <div class="aspect-video bg-slate-200 dark:bg-indigo-900/20 relative">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80" alt="School management system template" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 data-i18n="portfolio.school.title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">School Management System</h3>
+                                <p data-i18n="portfolio.school.tag" class="text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider text-sm">Education ERP</p>
+                            </div>
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-indigo-600 transition-colors border border-slate-200 dark:border-white/10">
+                                <i data-lucide="external-link" class="w-5 h-5 text-slate-900 dark:text-white group-hover:text-white"></i>
+                            </div>
+                        </div>
+                        <p data-i18n="portfolio.school.desc" class="card-desc text-slate-600 dark:text-white font-medium">Admissions, fees, attendance, grades, and parent communication with role-based access.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[2.5rem] bento-card reveal">
+                    <div class="aspect-video bg-slate-200 dark:bg-teal-900/20 relative">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1600&q=80" alt="Hospital management system template" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 data-i18n="portfolio.hospital.title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Hospital Management System</h3>
+                                <p data-i18n="portfolio.hospital.tag" class="text-teal-600 dark:text-teal-400 font-bold uppercase tracking-wider text-sm">Healthcare HMS</p>
+                            </div>
+                            <div class="w-12 h-12 glass rounded-full flex items-center justify-center group-hover:bg-teal-600 transition-colors border border-slate-200 dark:border-white/10">
+                                <i data-lucide="external-link" class="w-5 h-5 text-slate-900 dark:text-white group-hover:text-white"></i>
+                            </div>
+                        </div>
+                        <p data-i18n="portfolio.hospital.desc" class="card-desc text-slate-600 dark:text-white font-medium">Appointments, EMR, labs, pharmacy, billing, and admin workflows with secure access.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-form" class="py-32 relative overflow-hidden bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-7xl font-black mb-8 tracking-tight text-slate-900 dark:text-white">
+                        <span data-i18n="contact.title1">Let's build</span> <br>
+                        <span data-i18n="contact.title2" class="text-blue-600 dark:text-blue-500">the future.</span>
+                    </h2>
+                    <p data-i18n="contact.subtitle" class="section-desc text-xl mb-12 max-w-md font-medium">Ready to elevate your business? Our team is standing by to bring your vision to life.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-6 group">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center border border-slate-200 dark:border-white/10 bg-gradient-to-br from-blue-600 to-indigo-600 shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/30 transition-all shrink-0 group-hover:scale-110">
+                                <span class="text-white font-black tracking-[0.25em] text-[10px] ml-[0.25em]">CALL</span>
+                            </div>
+                            <div>
+                                <div data-i18n="contact.phone.label" class="text-sm text-slate-500 dark:text-blue-200 uppercase tracking-widest font-bold mb-1">Call Us</div>
+                                <div class="space-y-1">
+                                    <a href="tel:+201062663998" class="block text-xl font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">+201062663998</a>
+                                    <a href="tel:+201011044560" class="block text-xl font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">+201011044560</a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="https://www.facebook.com/ValilioSoftware/" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-6 group">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center border border-slate-200 dark:border-white/10 bg-gradient-to-br from-blue-600 to-sky-500 shadow-lg shadow-blue-500/15 group-hover:shadow-blue-500/30 transition-all shrink-0 group-hover:scale-110">
+                                <span class="text-white font-black tracking-[0.2em] text-xs ml-[0.2em]">FB</span>
+                            </div>
+                            <div>
+                                <div data-i18n="contact.fb.label" class="text-sm text-slate-500 dark:text-blue-200 uppercase tracking-widest font-bold">Facebook</div>
+                                <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">Valilio Software</div>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/valilio_software?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-6 group">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center border border-slate-200 dark:border-white/10 bg-gradient-to-br from-pink-600 via-rose-500 to-amber-400 shadow-lg shadow-pink-500/15 group-hover:shadow-pink-500/30 transition-all shrink-0 group-hover:scale-110">
+                                <span class="text-white font-black tracking-[0.2em] text-xs ml-[0.2em]">IG</span>
+                            </div>
+                            <div>
+                                <div data-i18n="contact.ig.label" class="text-sm text-slate-500 dark:text-blue-200 uppercase tracking-widest font-bold">Instagram</div>
+                                <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-pink-600 transition-colors">@valilio_software</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-white/10 p-10 rounded-[2.5rem] glass-dark shadow-2xl reveal">
+                    <form action="https://formspree.io/f/xzdyoyag" method="POST" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label data-i18n="contact.form.name" class="block text-sm font-bold text-slate-700 dark:text-slate-400 uppercase tracking-widest mb-2 ml-1">Name</label>
+                                <input type="text" name="name" required class="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-6 py-4 text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-400" placeholder="Write Name">
+                            </div>
+                            <div>
+                                <label data-i18n="contact.form.email" class="block text-sm font-bold text-slate-700 dark:text-slate-400 uppercase tracking-widest mb-2 ml-1">Email</label>
+                                <input type="email" name="email" required class="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-6 py-4 text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-400" placeholder="Your Email">
+                            </div>
+                        </div>
+                        <div>
+                            <label data-i18n="contact.form.msg" class="block text-sm font-bold text-slate-700 dark:text-slate-400 uppercase tracking-widest mb-2 ml-1">Message</label>
+                            <textarea name="message" rows="4" required class="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-6 py-4 text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-400" placeholder="Tell us about your project"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 dark:bg-white text-white dark:text-valilio-blue font-black py-5 rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl text-lg">
+                            <span data-i18n="contact.form.btn">Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-200 dark:border-white/5 relative overflow-hidden bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+                <div class="flex items-center group cursor-pointer">
+                    <span class="text-2xl font-black tracking-tighter text-slate-900 dark:text-white">VALILIO</span>
+                    <span class="ml-1 text-valilio-accent font-mono text-xl">&lt;/&gt;</span>
+                </div>
+                
+                <div class="flex items-center space-x-8 text-sm font-bold tracking-widest uppercase text-slate-500 dark:text-slate-400">
+                    <a href="#home" class="hover:text-blue-600 dark:hover:text-white transition-colors">Home</a>
+                    <a href="#services" class="hover:text-blue-600 dark:hover:text-white transition-colors">Services</a>
+                    <a href="#portfolio" class="hover:text-blue-600 dark:hover:text-white transition-colors">Portfolio</a>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-white/5 flex flex-col md:flex-row justify-between items-center text-sm font-medium text-slate-500 dark:text-slate-500 space-y-4 md:space-y-0">
+                <p>© 2026 Valilio Software. All rights reserved.</p>
+                <div class="flex items-center space-x-1">
+                    <span>Crafted with</span>
+                    <span>Valilio</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                "nav.home": "Home",
+                "nav.services": "Services",
+                "nav.portfolio": "Portfolio",
+                "nav.contact": "Contact Us",
+                "hero.tag": "Innovation in Software",
+                "hero.title1": "Your Partner in",
+                "hero.title2": "Digital Excellence",
+                "hero.subtitle": "Over 12 years of crafting high-performance software solutions that empower businesses to scale and lead in the digital era.",
+                "hero.btnStart": "Start Your Project",
+                "hero.btnPortfolio": "View Portfolio",
+                "services.title1": "Expertise in",
+                "services.title2": "Industry Solutions",
+                "services.subtitle": "We build more than just software; we create digital ecosystems tailored for the hospitality and service industries.",
+                "services.pos.title": "Advanced Restaurant POS",
+                "services.pos.desc": "Cloud-based infrastructure for high-volume dining. Real-time sync across devices, automated kitchen workflows, and deep analytics.",
+                "services.pos.tag1": "Real-time Analytics",
+                "services.pos.tag2": "Offline Mode",
+                "services.pos.tag3": "Multi-branch",
+                "services.stats.label": "Years Excellence",
+                "services.stats.desc": "Trusted by hundreds of establishments worldwide since 2014.",
+                "services.web.title": "Web Development",
+                "services.web.desc": "Custom, high-performance websites and web applications built with modern technologies.",
+                "services.mobile.title": "Mobile Apps",
+                "services.mobile.desc": "Native and cross-platform mobile solutions for iOS and Android devices.",
+                "services.cloud.title": "Cloud Solutions",
+                "services.cloud.desc": "Scalable cloud infrastructure and hosting solutions for modern businesses.",
+                "services.design.title": "UI/UX Design",
+                "services.design.desc": "User-centric designs that combine aesthetics with seamless functionality.",
+                "services.ai.title": "AI Solutions",
+                "services.ai.desc": "Leveraging machine learning to automate processes and gain data insights.",
+                "services.hotel.title": "Hotel Management",
+                "services.hotel.desc": "Seamless guest experiences from booking to checkout with integrated PMS solutions.",
+                "services.inventory.title": "Smart Inventory",
+                "services.inventory.desc": "AI-driven stock predictions and automated procurement to eliminate waste.",
+                "portfolio.title1": "Selected",
+                "portfolio.title2": "Masterpieces",
+                "portfolio.subtitle": "A glimpse into the digital transformations we've spearheaded for our global partners.",
+                "portfolio.hotel.title": "Hotel Management System",
+                "portfolio.hotel.tag": "Hotel PMS",
+                "portfolio.hotel.desc": "Reservations, front desk, housekeeping, billing, and reports in one unified system.",
+                "portfolio.gold.title": "Gold Management System",
+                "portfolio.gold.tag": "Gold & Jewelry",
+                "portfolio.gold.desc": "Inventory by weight, pricing, invoices, suppliers, and daily profitability with full audit trail.",
+                "portfolio.restaurant.title": "Restaurant Management System",
+                "portfolio.restaurant.tag": "Restaurant POS",
+                "portfolio.restaurant.desc": "Orders, tables, kitchen tickets, delivery, and real-time analytics to boost performance.",
+                "portfolio.cafe.title": "Cafe Management System",
+                "portfolio.cafe.tag": "Cafe POS",
+                "portfolio.cafe.desc": "Fast checkout, modifiers, loyalty, inventory, and staff tracking designed for cafes.",
+                "portfolio.school.title": "School Management System",
+                "portfolio.school.tag": "Education ERP",
+                "portfolio.school.desc": "Admissions, fees, attendance, grades, and parent communication with role-based access.",
+                "portfolio.hospital.title": "Hospital Management System",
+                "portfolio.hospital.tag": "Healthcare HMS",
+                "portfolio.hospital.desc": "Appointments, EMR, labs, pharmacy, billing, and admin workflows with secure access.",
+                "contact.title1": "Let's build",
+                "contact.title2": "the future.",
+                "contact.subtitle": "Ready to elevate your business? Our team is standing by to bring your vision to life.",
+                "contact.phone.label": "Call Us",
+                "contact.fb.label": "Facebook",
+                "contact.ig.label": "Instagram",
+                "contact.form.name": "Name",
+                "contact.form.email": "Email",
+                "contact.form.msg": "Message",
+                "contact.form.btn": "Send Message",
+                "footer.copy": "© 2026 Valilio Software. Made with for the digital world."
+            },
+            ar: {
+                "nav.home": "الرئيسية",
+                "nav.services": "خدماتنا",
+                "nav.portfolio": "أعمالنا",
+                "nav.contact": "تواصل معنا",
+                "hero.tag": "الابتكار في البرمجيات",
+                "hero.title1": "شريكك في",
+                "hero.title2": "التميز الرقمي",
+                "hero.subtitle": "أكثر من 12 عاماً من ابتكار الحلول البرمجية عالية الأداء التي تمكن الشركات من التوسع والريادة في العصر الرقمي.",
+                "hero.btnStart": "ابدأ مشروعك",
+                "hero.btnPortfolio": "عرض الأعمال",
+                "services.title1": "خبرة في",
+                "services.title2": "حلول القطاعات",
+                "services.subtitle": "نحن نبني أكثر من مجرد برمجيات؛ نحن نخلق أنظمة رقمية متكاملة مصممة خصيصاً لقطاع الضيافة والخدمات.",
+                "services.pos.title": "نظام نقاط البيع المتقدم",
+                "services.pos.desc": "بنية تحتية سحابية للمطاعم الكبرى. مزامنة فورية، سير عمل آلي للمطبخ، وتحليلات عميقة.",
+                "services.pos.tag1": "تحليلات فورية",
+                "services.pos.tag2": "وضع عدم الاتصال",
+                "services.pos.tag3": "فروع متعددة",
+                "services.stats.label": "سنوات من التميز",
+                "services.stats.desc": "محل ثقة مئات المنشآت حول العالم منذ عام 2014.",
+                "services.web.title": "تطوير المواقع",
+                "services.web.desc": "مواقع وتطبيقات ويب مخصصة وعالية الأداء مبنية بأحدث التقنيات العالمية.",
+                "services.mobile.title": "تطبيقات الهاتف",
+                "services.mobile.desc": "حلول تطبيقات هاتف متكاملة لأنظمة iOS وأندرويد بأداء فائق وسلاسة تامة.",
+                "services.cloud.title": "الحلول السحابية",
+                "services.cloud.desc": "بنية تحتية سحابية قابلة للتوسع وحلول استضافة متطورة للأعمال الحديثة.",
+                "services.design.title": "تصميم واجهة المستخدم",
+                "services.design.desc": "تصاميم تركز على المستخدم وتجمع بين الجمالية والوظائف السلسة.",
+                "services.ai.title": "حلول الذكاء الاصطناعي",
+                "services.ai.desc": "استغلال تعلم الآلة لأتمتة العمليات والحصول على رؤى أعمق من البيانات.",
+                "services.hotel.title": "إدارة الفنادق",
+                "services.hotel.desc": "تجارب ضيوف سلسة من الحجز حتى المغادرة مع حلول PMS المتكاملة.",
+                "services.inventory.title": "المخزون الذكي",
+                "services.inventory.desc": "توقعات مخزون تعتمد على الذكاء الاصطناعي وتوريد آلي لتقليل الهالك.",
+                "portfolio.title1": "أعمال",
+                "portfolio.title2": "مختارة",
+                "portfolio.subtitle": "لمحة عن التحولات الرقمية التي قدناها لشركائنا العالميين.",
+                "portfolio.hotel.title": "نظام إدارة الفنادق",
+                "portfolio.hotel.tag": "نظام فندقي",
+                "portfolio.hotel.desc": "الحجوزات والاستقبال والإشراف والتنظيف والفوترة والتقارير في نظام واحد متكامل.",
+                "portfolio.gold.title": "نظام إدارة الذهب",
+                "portfolio.gold.tag": "ذهب ومجوهرات",
+                "portfolio.gold.desc": "مخزون بالوزن وتسعير وفواتير وموردين وربحية يومية مع سجل تدقيق كامل.",
+                "portfolio.restaurant.title": "نظام إدارة المطاعم",
+                "portfolio.restaurant.tag": "نقاط بيع مطاعم",
+                "portfolio.restaurant.desc": "طلبات وطاولات وتذاكر المطبخ وتوصيل وتحليلات فورية لرفع الأداء.",
+                "portfolio.cafe.title": "نظام إدارة الكافيهات",
+                "portfolio.cafe.tag": "نقاط بيع كافيه",
+                "portfolio.cafe.desc": "كاشير سريع وإضافات وعروض ولاء ومخزون ومتابعة الموظفين للكافيهات.",
+                "portfolio.school.title": "نظام إدارة المدارس",
+                "portfolio.school.tag": "إدارة تعليمية",
+                "portfolio.school.desc": "قبول ومصروفات وحضور ودرجات وتواصل أولياء الأمور مع صلاحيات حسب الدور.",
+                "portfolio.hospital.title": "نظام إدارة المستشفيات",
+                "portfolio.hospital.tag": "إدارة صحية",
+                "portfolio.hospital.desc": "مواعيد وملفات طبية ومعامل وصيدلية وفوترة وإدارة تشغيل بصلاحيات آمنة.",
+                "contact.title1": "لنصنع",
+                "contact.title2": "المستقبل.",
+                "contact.subtitle": "جاهز للارتقاء بعملك؟ فريقنا مستعد لتحويل رؤيتك إلى حقيقة.",
+                "contact.phone.label": "اتصل بنا",
+                "contact.fb.label": "فيسبوك",
+                "contact.ig.label": "إنستجرام",
+                "contact.form.name": "الاسم",
+            "contact.form.email": "البريد الإلكتروني",
+            "contact.form.msg": "الرسالة",
+            "contact.form.btn": "إرسال الرسالة",
+            "contact.form.p_name": "اكتب الاسم",
+            "contact.form.p_email": "بريدك الإلكتروني",
+            "contact.form.p_msg": "أخبرنا عن مشروعك",
+            "footer.copy": "© 2026 فاليلو للبرمجيات. صنع بـ للعالم الرقمي."
+        }
+    };
+
+    function updateLanguage(lang) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang][key]) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[lang][key];
+                } else {
+                    el.textContent = translations[lang][key];
+                }
+            }
+        });
+        
+        // Update placeholders specifically if needed
+        const placeholders = {
+            "contact.form.p_name": "input[name='name']",
+            "contact.form.p_email": "input[name='email']",
+            "contact.form.p_msg": "textarea[name='message']"
+        };
+        
+        Object.entries(placeholders).forEach(([key, selector]) => {
+            const el = document.querySelector(selector);
+            if (el && translations[lang][key]) {
+                el.placeholder = translations[lang][key];
+            }
+        });
+
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+        document.getElementById('lang-toggle').textContent = lang === 'en' ? 'AR' : 'EN';
+        localStorage.setItem('valilio-lang', lang);
+    }
+
+    function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('valilio-theme', isDark ? 'dark' : 'light');
+    }
+
+    // Initialize GSAP Animations
+    window.addEventListener('load', () => {
+        lucide.createIcons();
+
+        // Load saved settings
+        const savedLang = localStorage.getItem('valilio-lang') || 'en';
+        const savedTheme = localStorage.getItem('valilio-theme') || 'dark';
+        
+        updateLanguage(savedLang);
+        if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        const tl = gsap.timeline();
+        
+        // Initial state
+        gsap.set('#loader-symbol', { scale: 0.5, opacity: 0 });
+        
+        tl.to('#loader-symbol', { opacity: 1, scale: 1, duration: 1.2, ease: "elastic.out(1, 0.5)" })
+          .to('#loader-text', { y: 0, duration: 0.8, ease: "power4.out" }, "-=0.4")
+          .to('#loader-subtext', { opacity: 1, duration: 1 }, "-=0.4")
+          .to('#loader-bar', { width: "100%", duration: 2, ease: "power2.inOut" }, "-=1")
+          
+          // Creative Exit Sequence
+          .to('.loader-panel', { y: "0%", duration: 0.4, stagger: 0.1, ease: "power4.inOut" })
+          .set('.loader-wrapper > div:first-child', { opacity: 0 })
+          .to('.loader-panel', { y: "-100%", duration: 0.6, stagger: 0.1, ease: "power4.inOut" })
+          .to('#loader', { opacity: 0, display: 'none', duration: 0.1, onComplete: () => document.getElementById('loader').remove() })
+          
+          // Hero Reveal
+          .from('#main-nav', { y: -100, opacity: 0, duration: 1, ease: 'power3.out' }, "-=0.5")
+          .from('#hero-tag', { opacity: 0, y: 30, duration: 0.8, ease: 'power4.out' }, "-=0.7")
+          .from('#hero-title', { opacity: 0, y: 100, rotateX: -30, duration: 1.2, ease: 'power4.out' }, "-=0.8")
+          .from('#hero-subtitle', { opacity: 0, y: 50, duration: 1, ease: 'power4.out' }, "-=1")
+          .from('#hero-btns', { opacity: 0, y: 50, duration: 1, ease: 'power4.out' }, "-=1")
+          .from('#hero-socials', { opacity: 0, y: 30, duration: 1, ease: 'power4.out' }, "-=1");
+
+            gsap.utils.toArray('.reveal').forEach(section => {
+                gsap.to(section, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out'
+                });
+            });
+
+            // Event Listeners
+            document.getElementById('lang-toggle').addEventListener('click', () => {
+                const currentLang = document.documentElement.lang;
+                updateLanguage(currentLang === 'en' ? 'ar' : 'en');
+            });
+
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+        });
+    </script>
+</body>
+</html>
